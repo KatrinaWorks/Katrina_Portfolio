@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Mondwest';
+  src: url('/PPMondwest-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #051A24;
+  }
+
+  body {
+    font-family: 'PP Neue Montreal', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #ffffff;
+    color: #051A24;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-accent {
+  font-family: 'PP Mondwest', 'Fraunces', Georgia, serif;
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.font-ticket {
+  font-family: 'Anton', 'Plus Jakarta Sans', Impact, sans-serif;
+}
+
+.font-script-note {
+  font-family: 'Caveat Brush', 'Fraunces', cursive;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 12s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes slideInCard {
+  0% {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideInCard 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes lanyardDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -110%, 0) rotate(8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(1.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes lanyardSway {
+  0% {
+    transform: rotate(-1.2deg);
+  }
+  100% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes lanyardSwingHover {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-5.5deg);
+  }
+  55% {
+    transform: rotate(3.8deg);
+  }
+  80% {
+    transform: rotate(-1.6deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scriptWriteIn {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes dripLine {
+  0% {
+    transform: translate3d(0, -100%, 0);
+  }
+  100% {
+    transform: translate3d(0, 250%, 0);
+  }
+}
+
+@keyframes screenFlash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sheetArrive {
+  0% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ticketDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -48px, 0) rotate(-5.5deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, 5px, 0) rotate(1.1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes laptopDiveIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-22deg) rotateX(9deg) translate3d(88px, 32px, 0) scale(0.75);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes laptopPush {
+  0% {
+    transform: scale(0.972) translate3d(0, 4px, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-lanyard-drop {
+  animation: lanyardDrop 1.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transform-origin: top center;
+}
+
+.animate-lanyard-sway {
+  animation: lanyardSway 3.2s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.animate-lanyard-swing {
+  animation: lanyardSwingHover 1.25s ease-out;
+  transform-origin: top center;
+}
+
+.animate-script-write {
+  animation: scriptWriteIn 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.45s both;
+}
+
+.animate-drip-line {
+  animation: dripLine 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+.animate-screen-flash {
+  animation: screenFlash 0.48s ease-out forwards;
+}
+
+.animate-sheet-arrive {
+  animation: sheetArrive 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ticket-drop {
+  animation: ticketDropIn 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  transform-origin: 50% 0;
+}
+
+.animate-laptop-dive-in {
+  animation: laptopDiveIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-laptop-push {
+  animation: laptopPush 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.paper-tag-btn {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22), 0 6px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+
+.paper-tag-btn:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.24), 0 10px 18px rgba(0, 0, 0, 0.22);
+}
+
+.paper-tag-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in-up,
+  .animate-slide-in,
+  .animate-lanyard-drop,
+  .animate-script-write,
+  .animate-sheet-arrive,
+  .animate-ticket-drop,
+  .animate-laptop-dive-in,
+  .animate-laptop-push {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .animate-marquee,
+  .animate-gentle-float,
+  .animate-lanyard-sway,
+  .animate-lanyard-swing,
+  .animate-drip-line {
+    animation: none !important;
+  }
+  .animate-screen-flash {
+    animation: none !important;
+    display: none !important;
+  }
+  .paper-tag-btn:hover,
+  .paper-tag-btn:active {
+    transform: none !important;
+  }
+}
